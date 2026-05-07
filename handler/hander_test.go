@@ -4,9 +4,19 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"strings"
 	"testing"
 )
+
+func init() {
+	// This moves the "Working Directory" up one level to the project root
+	// so the code can find the /templates and /banners folders.
+	err := os.Chdir("..")
+	if err != nil {
+		panic("Could not change directory to root: " + err.Error())
+	}
+}
 
 // TestHome checks the GET / route
 func TestHome(t *testing.T) {
