@@ -32,7 +32,7 @@ func AsciiArt(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result, err := ascii.Generate(text, banner)
+	result, err := ascii.GenerateASCII(text, banner)
 	if err != nil {
 		if err.Error() == "banner not found" {
 			http.Error(w, "400 Bad Request", http.StatusBadRequest)
