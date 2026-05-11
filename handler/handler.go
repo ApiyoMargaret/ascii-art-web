@@ -18,29 +18,28 @@ func Home(w http.ResponseWriter, r *http.Request) {
 
 // AsciiArt handles the POST /ascii-art route
 func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "400 Bad Request", http.StatusBadRequest)
-		return
-	}
+    if r.Method != http.MethodPost {
+        http.Error(w, "400 Bad Request", http.StatusBadRequest)
+        return
+    }
 
-	text := r.FormValue("text")
-	banner := r.FormValue("banner")
+    text := r.FormValue("text")
+    banner := r.FormValue("banner")
 
-	// Validate banner selection
-	if banner != "standard" && banner != "shadow" && banner != "thinkertoy" {
-		http.Error(w, "Status Not Found", http.StatusNotFound)
-		return
-	}
+    // DEBUG: Check if form values are actually arriving
+    fmt.Printf("Form Received - Text: %q, Banner: %q\n", text, banner)
 
-	result, err := ascii.GenerateASCII(text, banner)
-	if err != nil {
-		if err.Error() == "banner not found" {
-			http.Error(w, "400 Bad Request", http.StatusBadRequest)
-		}
-		return
-	}
+    result, err := ascii.GenerateASCII(text, banner)
+    if err != nil {
+        fmt.Printf("Logic Error: %v\n", err) // Print the error to terminal
+        http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+        return
+    }
 
-	renderTemplate(w, "index.html", result)
+    // DEBUG: Check if the ASCII was actually generated
+    fmt.Printf("Generated Result Length: %d characters\n", len(result))
+
+    renderTemplate(w, "index.html", result)
 }
 
 func renderTemplate(w http.ResponseWriter, tmplName string, data interface{}) {
