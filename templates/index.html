@@ -2,51 +2,37 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
     <title>ASCII Art Generator</title>
-    <style>
-        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
-        textarea { width: 100%; height: 150px; margin-bottom: 10px; }
-        .options { margin-bottom: 20px; }
-        pre { 
-            background: #f4f4f4; 
-            padding: 15px; 
-            border: 1px solid #ccc; 
-            overflow-x: auto;
-            font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
 </head>
 <body>
+    <div class="container">
+        <h1>ASCII Generator <small style="font-size: 0.5em; vertical-align: middle; opacity: 0.6;">v2.0</small></h1>
+        
+        <form action="/ascii-art" method="POST">
+            <textarea name="text" placeholder="Type your message here..." required></textarea>
+            
+            <div class="banner-group">
+                <label class="banner-option">
+                    <input type="radio" name="banner" value="standard" checked> Standard
+                </label>
+                <label class="banner-option">
+                    <input type="radio" name="banner" value="shadow"> Shadow
+                </label>
+                <label class="banner-option">
+                    <input type="radio" name="banner" value="thinkertoy"> Thinkertoy
+                </label>
+            </div>
+            
+            <button type="submit">Generate Artwork</button>
+        </form>
 
-    <h1>ASCII Art Web</h1>
-
-    <form action="/ascii-art" method="POST">
-        <label for="text">Enter your text:</label><br>
-        <textarea name="text" id="text" placeholder="Type here..." required></textarea>
-
-        <div class="options">
-            <p>Select Banner Style:</p>
-            <input type="radio" id="standard" name="banner" value="standard" checked>
-            <label for="standard">Standard</label>
-
-            <input type="radio" id="shadow" name="banner" value="shadow">
-            <label for="shadow">Shadow</label>
-
-            <input type="radio" id="thinkertoy" name="banner" value="thinkertoy">
-            <label for="thinkertoy">Thinkertoy</label>
+        {{if .}}
+        <div class="result-container">
+            <div style="margin-bottom: 8px; font-size: 0.8rem; color: #94a3b8;">OUTPUT:</div>
+            <pre>{{.}}</pre>
         </div>
-
-        <button type="submit">Generate ASCII Art</button>
-    </form>
-
-    <!-- The Go server will inject the result here using templates -->
-    {{if .}}
-    <section>
-        <h2>Result:</h2>
-        <pre>{{.}}</pre>
-    </section>
-    {{end}}
-
+        {{end}}
+    </div>
 </body>
 </html>
