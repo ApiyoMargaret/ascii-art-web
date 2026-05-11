@@ -6,30 +6,6 @@ import (
 	"strings"
 )
 
-func main() {
-	// 1. Check user input
-	if len(os.Args) < 2 {
-		fmt.Print("usage: go run . \"your text\"")
-		return
-	}
-
-	// user input
-	input := os.Args[1]
-	input = strings.ReplaceAll(input, "\\n", "\n") // Note the double backslash to find the literal \n
-
-	// 2. Load ASCII banner file
-	banner, err := LoadBanner("banner/standard.txt")
-	if err != nil {
-		fmt.Print("Error loading banner:", err)
-		return
-	}
-
-	// 3. Generate ASCII art
-	result := GenerateASCII(input, banner)
-
-	// 4. Print result
-	fmt.Print(result)
-}
 
 func LoadBanner(filename string) (map[rune][]string, error) {
 	data, err := os.ReadFile(filename)
@@ -53,26 +29,32 @@ func LoadBanner(filename string) (map[rune][]string, error) {
 	return banner, nil
 }
 
-func GenerateASCII(input string, banner map[rune][]string) string {
-	var result strings.Builder
+// Change the signature to take a string and return (string, error)
+func GenerateASCII(input string, bannerName string) (string, error) {
+	// 1. Load the banner map based on the name provided
+	filePath := "banner/" + bannerName + ".txt"
+	banner, err := LoadBanner(filePath)
+	if err != nil {
+		return "", err
+	}
 
+	var result strings.Builder
 	lines := strings.Split(input, "\n")
 
-    for _, line := range lines {
-        if line == "" {
-            result.WriteString("\n")
-            continue
-        }
+	for _, line := range lines {
+		if line == "" {
+			result.WriteString("\n")
+			continue
+		}
 
-        // Print the 8 rows of ASCII
-        for row := 0; row < 8; row++ {
-            for _, ch := range line {
-                if charLines, ok := banner[ch]; ok {
-                    result.WriteString(charLines[row])
-                }
-            }
-            result.WriteString("\n")
-        }
-    }
-    return result.String()
+		for row := 0; row < 8; row++ {
+			for _, ch := range line {
+				if charLines, ok := banner[ch]; ok {
+					result.WriteString(charLines[row])
+				}
+			}
+			result.WriteString("\n")
+		}
+	}
+	return result.String(), nil
 }
