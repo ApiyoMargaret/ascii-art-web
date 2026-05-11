@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-
 func LoadBanner(filename string) (map[rune][]string, error) {
 	data, err := os.ReadFile(filename)
 	if err != nil {
@@ -15,7 +14,7 @@ func LoadBanner(filename string) (map[rune][]string, error) {
 	// Standardize line endings to Unix style (\n)
 	content := strings.ReplaceAll(string(data), "\r\n", "\n")
 	lines := strings.Split(content, "\n")
-	
+
 	banner := make(map[rune][]string)
 	char := rune(32)
 
@@ -33,7 +32,7 @@ func LoadBanner(filename string) (map[rune][]string, error) {
 // Change the signature to take a string and return (string, error)
 func GenerateASCII(input string, bannerName string) (string, error) {
 	// 1. Load the banner map based on the name provided
-	filePath := "banner/" + bannerName + ".txt"
+	filePath := "banners/" + bannerName + ".txt"
 	banner, err := LoadBanner(filePath)
 	if err != nil {
 		return "", err
