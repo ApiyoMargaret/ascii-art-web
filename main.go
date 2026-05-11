@@ -1,7 +1,7 @@
 package main
 
 import (
-	"ascii-art-web/handlers"
+	"ascii-art-web/handler"
 	"log"
 	"net/http"
 )
@@ -11,8 +11,8 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	// Route handlers
-	http.HandleFunc("/", handlers.HomeHandler)
-	http.HandleFunc("/ascii-art", handlers.AsciiArtHandler)
+	http.HandleFunc("/", handler.Home)
+	http.HandleFunc("/ascii-art", handler.AsciiArtHandler)
 
 	log.Println("Server starting on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
