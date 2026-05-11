@@ -17,7 +17,7 @@ func Home(w http.ResponseWriter, r *http.Request) {
 }
 
 // AsciiArt handles the POST /ascii-art route
-func AsciiArt(w http.ResponseWriter, r *http.Request) {
+func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "400 Bad Request", http.StatusBadRequest)
 		return
@@ -28,7 +28,7 @@ func AsciiArt(w http.ResponseWriter, r *http.Request) {
 
 	// Validate banner selection
 	if banner != "standard" && banner != "shadow" && banner != "thinkertoy" {
-		http.Error(w, "400 Bad Request", http.StatusBadRequest)
+		http.Error(w, "Status Not Found", http.StatusNotFound)
 		return
 	}
 
