@@ -44,10 +44,15 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func renderTemplate(w http.ResponseWriter, tmplName string, data interface{}) {
-	tmpl, err := template.ParseFiles("templates/" + tmplName)
-	if err != nil {
-		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
-		return
-	}
-	tmpl.Execute(w, data)
+    tmpl, err := template.ParseFiles("templates/" + tmplName)
+    if err != nil {
+        http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+        return
+    }
+    // 'data' here is your 'result' string. 
+    // The template uses {{.}} to access this string.
+    err = tmpl.Execute(w, data) 
+    if err != nil {
+        fmt.Println("Template Execution Error:", err)
+    }
 }
