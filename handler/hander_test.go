@@ -49,7 +49,7 @@ func TestHome(t *testing.T) {
 }
 
 // TestAsciiArt checks the POST /ascii-art route
-func TestAsciiArt(t *testing.T) {
+func TestAsciiArtHandler(t *testing.T) {
 	tests := []struct {
 		name           string
 		method         string
@@ -58,26 +58,26 @@ func TestAsciiArt(t *testing.T) {
 		expectedStatus int
 	}{
 		{"Valid request", "POST", "Hello", "standard", http.StatusOK},
-		{"Invalid method", "Get", "Hello", "standard", http.StatusBadRequest},
+		{"Invalid method", "GET", "Hello", "standard", http.StatusBadRequest},
 		{"Invalid banner", "POST", "Hello", "matrix", http.StatusBadRequest},
 		{"Empty text", "POST", "", "standard", http.StatusBadRequest},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// create for data
 			form := url.Values{}
 			form.Add("text", tt.formText)
 			form.Add("banner", tt.formBanner)
 
-			req, err := http.NewRequest(tt.method, "/ascii-art", strings.NewReader(form.Encode()))
+			req, err := http.NewRequest(tt.method, "/ascii-art-web", strings.NewReader(form.Encode()))
 			if err != nil {
 				t.Fatal(err)
 			}
-			req.Header.Add("Content-Type", "application/x-www-form-urlencode")
+
+			req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
 
 			rr := httptest.NewRecorder()
-			handler := http.HandlerFunc(AsciiArt)
+			handler := http.HandlerFunc(AsciiArtHandler)
 
 			handler.ServeHTTP(rr, req)
 
