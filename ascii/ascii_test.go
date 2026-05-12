@@ -16,13 +16,13 @@ func TestGenerateASCII(t *testing.T) {
 			name:         "Test Standard A",
 			input:        "A",
 			bannerName:   "standard",
-			wantContains: "  A  ",
+			wantContains: "/\\",
 		},
 		{
 			name:         "Test Shadow A",
 			input:        "A",
 			bannerName:   "shadow",
-			wantContains: "  |  |  ",
+			wantContains: "_|_|",
 		},
 		{
 			name:         "Empty Input",
@@ -36,7 +36,7 @@ func TestGenerateASCII(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			// Pass ONLY "../" + name. 
 			// Your function adds "banners/" and ".txt" automatically.
-			got, err := GenerateASCII(tt.input, "../"+tt.bannerName)
+			got, err := GenerateASCII(tt.input, tt.bannerName)
 
 			if err != nil {
 				t.Fatalf("GenerateASCII() returned unexpected error: %v", err)
