@@ -3,7 +3,14 @@ package ascii
 import (
 	"strings"
 	"testing"
+	"os"
 )
+
+func init() {
+		// Temporarily steps out to the root folder during testing
+		// so the path "ascii/banners/..." resolves correctly
+		_= os.Chdir("../")
+}
 
 func TestGenerateASCII(t *testing.T) {
 	tests := []struct {
