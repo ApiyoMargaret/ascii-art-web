@@ -5,9 +5,9 @@ Ascii-Art-Web is a web-based interface for the Ascii-Art project. It provides a 
 
 ## Authors
 
-- https://learn.zone01kisumu.ke/git/tedodhiambo
-- https://learn.zone01kisumu.ke/git/mumutugi
-- https://learn.zone01kisumu.ke/git/margaapiyo
+- [Teddy Odhiambo](https://learn.zone01kisumu.ke/git/tedodhiambo)
+- [Bramwel Mutugi](https://learn.zone01kisumu.ke/git/mumutugi)
+- [Margaret Apiyo](https://learn.zone01kisumu.ke/git/margaapiyo)
 
 ## Usage: How to run
 To run the server locally, ensure you have Go installed and follow these steps:
